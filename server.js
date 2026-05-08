@@ -33,6 +33,45 @@ app.post('/register', (req, res) => {
 
 });
 
+app.post('/login', (req, res) => {
+
+    const {email, password} = req.body;
+
+    const sql = `
+        SELECT * FROM users
+        WHERE email = ? AND password = ?
+    `;
+
+    db.query(
+        sql,
+        [email, password],
+        (err, result) => {
+
+            if(err){
+                return res.json(err);
+            }
+
+            if(result.length > 0){
+
+                res.json({
+                    success: true,
+                    user: result[0]
+                });
+
+            } else {
+
+                res.json({
+                    success: false,
+                    message: 'User not found'
+                });
+
+            }
+
+        }
+    );
+
+});
+
 app.listen(3000, () => {
     console.log('Server started');
 });
